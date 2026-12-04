@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --extra dev
+      - run: uv sync --locked --extra dev
       - run: uv run --extra dev ruff check .
       - run: uv run --extra dev pytest --cov=hydroflow --cov-fail-under=80
       - run: docker build --pull -t hydroflow-ci:release-check .

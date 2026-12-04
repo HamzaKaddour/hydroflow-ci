@@ -41,7 +41,7 @@ Install Python 3.11+ and [uv](https://docs.astral.sh/uv/). Then:
 git clone https://github.com/HamzaKaddour/hydroflow-ci.git
 cd hydroflow-ci
 
-uv sync --extra dev
+uv sync --locked --extra dev
 uv run hydroflow validate examples/stations.csv
 uv run hydroflow detect examples/stations.csv --threshold 2.5 --output output/events.geojson --summary output/summary.json
 
@@ -52,7 +52,7 @@ uv build
 
 Sample input contains **8 observations, 2 stations**. With `--threshold 2.5`, the tool finds **3 events**. Open `output/events.geojson` in a GIS application or inspect it with `python -m json.tool output/events.geojson`.
 
-To capture a reproducible development dependency resolution, run `uv lock` and commit the generated `uv.lock` in a follow-up change. The initial bootstrap intentionally does not include a lockfile; CI resolves the bounded development dependencies. For stricter repeatability after the first green run, use `uv sync --locked --extra dev` in CI once the lockfile is committed.
+The committed `uv.lock` fixes the resolved Python dependencies for supported platforms. Use `uv sync --locked --extra dev` locally and in CI; update the lockfile intentionally when changing dependencies.
 
 ## Run with Docker
 

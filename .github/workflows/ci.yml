@@ -27,13 +27,7 @@ jobs:
           enable-cache: true
 
       - name: Install project and development tools
-        run: uv sync --extra dev
-
-      - name: Bootstrap resolved dependencies
-        run: |
-          echo HYDROFLOW_LOCK_BEGIN
-          cat uv.lock
-          echo HYDROFLOW_LOCK_END
+        run: uv sync --locked --extra dev
 
       - name: Lint
         run: uv run --extra dev ruff check .
