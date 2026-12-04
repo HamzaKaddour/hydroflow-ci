@@ -12,7 +12,7 @@
     <header class="nav">
       <a class="brand" href="#top"><span class="mark">H<span class="dot">.</span></span> HYDROFLOW</a>
       <nav aria-label="Primary navigation">
-        <a href="#workflow">Workflow</a>
+        <a href="#workflow">Workflow</a><a href="ciroh-brief.html">CIROH Case Study</a>
         <a href="#architecture">Architecture</a>
         <a href="#ciroh">Research CI</a>
         <a class="nav-repo" href="https://github.com/HamzaKaddour/hydroflow-ci">GitHub ↗</a>
@@ -79,6 +79,17 @@ uv run hydroflow detect examples/stations.csv \
           <div><strong>Accessibility</strong><span>CLI, sample data, and Docker reduce barriers to running research workflows.</span></div>
         </div>
         <a href="https://github.com/CIROH-UA/NGIAB-CloudInfra">Explore CIROH's NGIAB CloudInfra project ↗</a>
+      </section>
+      <section class="section" id="quality-gate">
+        <p class="section-label">04 / SCIENTIFIC DATA QUALITY</p>
+        <h2>Reproducible data-quality reports, not only containers.</h2>
+        <p class="section-intro">The new observation audit checks timestamps, spatial coordinates and measurements. Each run emits a machine-readable report with input SHA-256, time coverage and identified issues. Invalid files produce a nonzero exit status while preserving a report for inspection.</p>
+        <div class="terminal"><div class="terminal-head">Terminal / quality-control demonstration</div><pre><code>uv run hydroflow audit examples/stations.csv --output output/qc-report.json
+# passed: true
+uv run hydroflow audit examples/invalid_stations.csv --output output/invalid-qc.json
+# passed: false (intentional duplicate timestamp; exit code 2)</code></pre></div>
+        <p class="note">This is an independent observation-quality prototype. It is not an NGIAB plugin, operational QC certification, or a replacement for TEEHR.</p>
+        <div class="actions"><a class="primary" href="ciroh-brief.html">Explore CIROH alignment and contribution case study ↗</a></div>
       </section>
     </main>
 
