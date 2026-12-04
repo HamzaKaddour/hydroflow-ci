@@ -66,3 +66,9 @@ footer { display: flex; justify-content: space-between; gap: 20px; padding: 35px
   .cards, .alignment { grid-template-columns: 1fr; }
   footer { flex-wrap: wrap; }
 }
+
+/* Workflow infographic (light-background asset on dark documentation theme). */
+.workflow-figure { margin: 30px 0; }
+.workflow-figure a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.workflow-figure img { display: block; width: 100%; height: auto; object-fit: contain; }
+.workflow-figure figcaption { margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.6; }
