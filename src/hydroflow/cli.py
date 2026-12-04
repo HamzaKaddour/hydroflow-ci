@@ -8,14 +8,13 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
-from hydroflow.qc import audit_file
-
 from hydroflow.core import (
     detect_events,
     read_observations,
     to_geojson,
     write_json,
 )
+from hydroflow.qc import audit_file
 
 
 def make_parser() -> argparse.ArgumentParser:
