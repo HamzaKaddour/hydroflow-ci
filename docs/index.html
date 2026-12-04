@@ -36,6 +36,19 @@
         </div>
       </section>
 
+      <section class="section" id="workflow-diagram" aria-labelledby="workflow-diagram-heading">
+        <p class="section-label">WORKFLOW / END-TO-END OVERVIEW</p>
+        <h2 id="workflow-diagram-heading">From observations to reproducible research outputs.</h2>
+        <p class="section-intro">A synthetic example of HydroFlow's data processing and software delivery workflow. The diagram shows existing CLI outputs and automated checks; its CIROH references describe prospective integration opportunities rather than deployed CIROH interfaces.</p>
+        <figure class="workflow-figure">
+          <a href="hydroflow-workflow.png" title="Open HydroFlow workflow diagram full size">
+            <img src="hydroflow-workflow.png" width="1672" height="941" loading="lazy" decoding="async" alt="HydroFlow workflow. Station CSV observations undergo audit checks and produce a machine-readable QC report; a detection stage outputs event GeoJSON. GitHub Actions tests and builds the package and Docker image before documentation deployment and releases. Potential CIROH relevance is proposed only.">
+          </a>
+          <figcaption>Synthetic workflow illustration only. HydroFlow is an independent prototype, not an operational hydrological product or existing CIROH integration.</figcaption>
+        </figure>
+        <p class="linkline"><a href="ciroh-brief.html">Read the CIROH technical contribution case study ↗</a></p>
+      </section>
+
       <section id="workflow" class="section">
         <p class="section-label">01 / FUNCTIONAL SOFTWARE</p>
         <h2>From observations to geospatial events.</h2>

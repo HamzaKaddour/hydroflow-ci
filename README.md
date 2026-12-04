@@ -8,6 +8,14 @@ A small, functional **open-source hydrological research software demonstration**
 
 > This is an independent technical demonstration, **not an official CIROH tool** and **not a flood forecasting or warning system**. The input dataset is synthetic. Water-level thresholds are user-provided and have no regulatory significance.
 
+## HydroFlow workflow
+
+The diagram summarizes the **synthetic observation-data workflow**, from CSV validation and reproducible QC reports to threshold-event GeoJSON, automated testing, and open-source delivery. Connections to NGIAB, NRDS, and TEEHR are **potential integration directions**, not existing integrations.
+
+![HydroFlow workflow: observation CSV to audit, QC report, threshold-event GeoJSON, CI/CD and open-source delivery](docs/hydroflow-workflow.png)
+
+[View the full workflow illustration](docs/hydroflow-workflow.png) · [CIROH contribution case study](https://hamzakaddour.github.io/hydroflow-ci/ciroh-brief.html)
+
 ## Why it exists
 
 Open-source research workflows should be installable, reproducible, tested and easy to run. HydroFlow makes that workflow concrete using a small station-data application:
