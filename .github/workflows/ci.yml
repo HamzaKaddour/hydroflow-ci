@@ -44,6 +44,21 @@ jobs:
           fi
           python -c "import json; assert not json.load(open('output/invalid-qc.json'))['passed']"
 
+      - name: Validate documentation workflow image
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+
+          image = Path("docs/hydroflow-workflow.png")
+          assert image.is_file(), "Missing docs/hydroflow-workflow.png; upload the PNG before merging"
+          blob = image.read_bytes()
+          assert blob[:8] == b"\\x89PNG\\r\\n\\x1a\\n", "Documentation asset is not a PNG"
+          width, height = struct.unpack(">II", blob[16:24])
+          assert width >= 1200 and height >= 600, "Workflow image resolution is unexpectedly low"
+          print(f"Validated workflow PNG: {width}x{height} ({len(blob)} bytes)")
+          PY
+
       - name: Build Python distributions
         run: uv build
 
