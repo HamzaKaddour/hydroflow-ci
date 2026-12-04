@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HydroFlow: an open-source research software delivery demonstration with Python, Docker and GitHub Actions.">
+  <title>HydroFlow | Reproducible Hydrological Research Software</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="nav">
+      <a class="brand" href="#top"><span class="mark">H<span class="dot">.</span></span> HYDROFLOW</a>
+      <nav aria-label="Primary navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#ciroh">Research CI</a>
+        <a class="nav-repo" href="https://github.com/HamzaKaddour/hydroflow-ci">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow"><span class="live-dot"></span> OPEN-SOURCE · REPRODUCIBLE RESEARCH SOFTWARE</div>
+        <h1>Scientific code deserves<br><em>production-quality delivery.</em></h1>
+        <p class="intro">HydroFlow is a small but functional hydrological-data utility demonstrating how researchers can ship dependable Python software through automated tests, container builds and versioned releases.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/HamzaKaddour/hydroflow-ci">Explore source code ↗</a>
+          <a class="secondary" href="https://github.com/HamzaKaddour/hydroflow-ci/actions/workflows/ci.yml">View CI pipeline ↗</a>
+        </div>
+        <div class="facts">
+          <div><strong>Python · uv</strong><span>Installable CLI</span></div>
+          <div><strong>Docker</strong><span>Portable runtime</span></div>
+          <div><strong>GitHub Actions</strong><span>Automated quality gates</span></div>
+          <div><strong>GeoJSON</strong><span>Interoperable output</span></div>
+        </div>
+      </section>
+
+      <section id="workflow" class="section">
+        <p class="section-label">01 / FUNCTIONAL SOFTWARE</p>
+        <h2>From observations to geospatial events.</h2>
+        <p class="section-intro">Validate station CSV data, detect consecutive readings exceeding a researcher-specified water-level threshold, and export time-bounded GeoJSON point events.</p>
+        <div class="flow">
+          <div class="flow-node"><small>INPUT</small><strong>Station CSV</strong><span>Geolocation · UTC timestamp · water level</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><small>PROCESS</small><strong>HydroFlow CLI</strong><span>Validation · threshold · temporal grouping</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><small>OUTPUT</small><strong>GeoJSON</strong><span>Station · start/end · peak · sample count</span></div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-head"><span class="lights">● ● ●</span> Terminal / quick start</div>
+          <pre><code>uv sync --extra dev
+uv run hydroflow validate examples/stations.csv
+uv run hydroflow detect examples/stations.csv \
+  --threshold 2.5 --output output/events.geojson</code></pre>
+        </div>
+        <p class="note">Synthetic example only. Threshold exceedances are not official flood warnings or forecast products.</p>
+      </section>
+
+      <section id="architecture" class="section">
+        <p class="section-label">02 / DELIVERY ENGINEERING</p>
+        <h2>One codebase. Multiple deployment paths.</h2>
+        <div class="cards">
+          <article><span class="card-number">A</span><h3>Python packaging</h3><p>PEP 621 metadata, wheel and source distributions; uv-managed development environment.</p></article>
+          <article><span class="card-number">B</span><h3>Containerization</h3><p>A non-root Python runtime and a consistent command-line interface, with input datasets mounted externally.</p></article>
+          <article><span class="card-number">C</span><h3>Quality gates</h3><p>CI validates Python style, runs tests and coverage checks, builds distributions, and executes a Docker smoke test.</p></article>
+          <article><span class="card-number">D</span><h3>Continuous delivery</h3><p>Successful main-branch validation deploys this site. Version tags trigger package and GHCR image publication.</p></article>
+        </div>
+        <p class="linkline"><a href="https://github.com/HamzaKaddour/hydroflow-ci/actions">Inspect actual workflow runs ↗</a> · <a href="https://github.com/HamzaKaddour/hydroflow-ci/releases">Releases ↗</a></p>
+      </section>
+
+      <section id="ciroh" class="section ciroh">
+        <p class="section-label">03 / CYBERINFRASTRUCTURE ALIGNMENT</p>
+        <h2>Reusable patterns for the research community.</h2>
+        <p>HydroFlow is an independent demonstration, not an official CIROH project. Its engineering practices can support open-source scientific cyberinfrastructure: reproducible installation, validation before merge, container distribution, documented interfaces, and traceable releases.</p>
+        <div class="alignment">
+          <div><strong>Reproducibility</strong><span>Researchers can run the same packaged application in local or shared environments.</span></div>
+          <div><strong>Maintainability</strong><span>Automated tests reduce regression risk as contributors modify processing logic.</span></div>
+          <div><strong>Accessibility</strong><span>CLI, sample data, and Docker reduce barriers to running research workflows.</span></div>
+        </div>
+        <a href="https://github.com/CIROH-UA/NGIAB-CloudInfra">Explore CIROH's NGIAB CloudInfra project ↗</a>
+      </section>
+    </main>
+
+    <footer><span>HYDROFLOW · RESEARCH SOFTWARE DELIVERY DEMONSTRATION</span><a href="https://github.com/HamzaKaddour/hydroflow-ci">Source & documentation ↗</a></footer>
+  </div>
+</body>
+</html>
