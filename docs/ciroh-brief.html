@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HydroFlow × CIROH | Technical Contribution Case Study</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.slide { min-height: 75vh; border-top: 1px solid var(--line); padding: 65px 0 55px; page-break-after: always; }
+.slide h2 { max-width: 1050px; }
+.kicker { color: var(--accent); text-transform: uppercase; font-size: 12px; letter-spacing: 2px; }
+.answer { color: var(--muted); max-width: 820px; font-size: 19px; }
+.two { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.panel { padding: 27px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.panel h3 { margin: 4px 0 14px; }
+.panel p, .panel li { color: var(--muted); }
+.diagram { display: flex; gap: 9px; flex-wrap: wrap; margin: 35px 0; }
+.diagram > div { flex: 1; min-width: 145px; border: 1px solid var(--line); background: var(--surface); padding: 18px; border-radius: 7px; }
+.diagram small, .diagram strong { display: block; } .diagram small { color: var(--muted); }
+.proof { font-family: monospace; font-size: 13px; color: var(--accent); }
+nav a { margin-right: 15px; }
+footer { margin: 30px 0; }
+@media(max-width:700px){ .two{grid-template-columns:1fr;} .slide{min-height:auto;padding:45px 0;} }
+@media print { :root{color-scheme:light;--bg:#fff;--text:#152331;--muted:#3c4b56;--surface:#f4f7f8;--line:#ced9df;--accent:#005d58;} body{background:#fff;} .shell{width:96%;} .nav,footer{display:none;} .slide{min-height:90vh;} a{color:#005d58;} }
+</style>
+</head>
+<body><div class="shell">
+<header class="nav"><a class="brand" href="index.html">HYDROFLOW / TECHNICAL CASE STUDY</a><nav><a href="#01">Motivation</a><a href="#03">Demo</a><a href="#04">Alignment</a><a href="https://github.com/HamzaKaddour/hydroflow-ci">Source ↗</a></nav></header>
+<main>
+<section id="01" class="slide">
+<p class="kicker">01 / Motivation — Research software delivery</p>
+<h1>From research scripts to<br><em>reproducible, testable tools.</em></h1>
+<p class="answer">Hydrological research depends on time series, quality-controlled data, and reproducible software. An incorrect timestamp, duplicated observation or incompatible unit can compromise downstream analysis before a model is even evaluated.</p>
+<p class="answer"><strong>Proposal:</strong> a small, reusable observation-quality gate with portable execution, documented machine-readable evidence, and automated regression tests.</p>
+<p class="note">Independent engineering demonstration; not an official CIROH tool.</p>
+</section>
+<section id="02" class="slide">
+<p class="kicker">02 / Technical solution</p>
+<h2>One useful processing component, two execution environments.</h2>
+<div class="diagram">
+<div><small>01 / INPUT</small><strong>Gauge observations</strong><small>CSV with station, time, location, stage</small></div>
+<div><small>02 / VALIDATE</small><strong>HydroFlow audit</strong><small>Schema, timestamps, coordinates, duplicates, gaps</small></div>
+<div><small>03 / EVIDENCE</small><strong>QC report JSON</strong><small>SHA-256 fingerprint, coverage, errors and warnings</small></div>
+<div><small>04 / ANALYZE</small><strong>Event GeoJSON</strong><small>Threshold-exceedance summaries</small></div>
+</div>
+<div class="two"><div class="panel"><h3>Reproducible use</h3><p>Install with uv or run the non-root Docker image with data mounted externally.</p></div><div class="panel"><h3>Quality enforcement</h3><p>GitHub Actions tests both valid and intentionally invalid observations before merges and documentation deployment.</p></div></div>
+</section>
+<section id="03" class="slide">
+<p class="kicker">03 / A demonstrable quality gate</p>
+<h2>Prove it fails when input is wrong.</h2>
+<div class="terminal"><div class="terminal-head">Pass and failure case — runnable commands</div><pre><code>uv run hydroflow audit examples/stations.csv --output output/qc.json
+# passed: true; 8 observations; 2 stations
+
+uv run hydroflow audit examples/invalid_stations.csv --output output/failed-qc.json
+# passed: false; duplicate station/timestamp; exit code 2</code></pre></div>
+<p class="answer">Each audit yields a JSON report that can accompany the dataset or a CI artifact. The sample inputs are synthetic, and the results are not operational flood assessments.</p>
+<p class="proof"><a href="https://github.com/HamzaKaddour/hydroflow-ci/actions">GitHub Actions</a> · <a href="https://github.com/HamzaKaddour/hydroflow-ci/releases">Versioned releases</a> · <a href="https://github.com/HamzaKaddour/hydroflow-ci">Tests and implementation</a></p>
+</section>
+<section id="04" class="slide">
+<p class="kicker">04 / Where this approach fits CIROH</p>
+<h2>Extend, don't duplicate, the NextGen ecosystem.</h2>
+<div class="two">
+<div class="panel"><h3>NGIAB / Data Preprocess</h3><p>A possible independent observation-validation step before research comparison or downstream analysis. Existing NGIAB forcing and configuration validation remains authoritative.</p><a href="https://github.com/CIROH-UA/NGIAB-CloudInfra">NGIAB repository ↗</a></div>
+<div class="panel"><h3>NextGen Research DataStream</h3><p>Machine-readable QC and provenance can support traceability in research ingest and post-processing. Actual NRDS/streamflow formats require a separate adapter.</p><a href="https://github.com/CIROH-UA/ngen-datastream">NRDS repository ↗</a></div>
+<div class="panel"><h3>TEEHR</h3><p>TEEHR already performs comprehensive model evaluation. HydroFlow's proposed upstream observation checks would complement, not replace, it.</p><a href="https://ciroh.ua.edu/research-project/expansion-of-the-ciroh-integrated-evaluation-system-to-accelerate-research-to-operations/">TEEHR evaluation initiative ↗</a></div>
+<div class="panel"><h3>CIROH R2OHC</h3><p>A small example of portable code, tests, standard formats, CI/CD, public documentation and open-source release management.</p><a href="https://hub.ciroh.org/docs/services/intro/">CyberInfrastructure goals ↗</a></div>
+</div>
+</section>
+<section id="05" class="slide">
+<p class="kicker">05 / Honest integration roadmap</p>
+<h2>From a tested prototype to an ecosystem contribution.</h2>
+<div class="two">
+<div class="panel"><h3>Already implemented</h3><p>Python CLI; observation CSV validation; QC provenance report; temporal event GeoJSON; synthetic pass/fail fixtures; automated tests; Docker; GitHub Actions; versioned release workflow; GitHub Pages.</p></div>
+<div class="panel"><h3>To investigate with maintainers</h3><p>Actual NextGen discharge output adapter (m³/s, not water level in m); metadata and datum checks; gage-to-hydrofabric mapping; provenance attached to standardized products; suitable integration hook and ownership.</p></div>
+</div>
+<p class="answer"><strong>Potential contribution:</strong> strengthen the pathway from exploratory data processing to reliable, maintainable, auditable community workflows—aligned with CIROH's open-science and research-to-operations goals.</p>
+<p class="note"><a href="https://hub.ciroh.org/docs/policies/DataAndCodeSharingPolicy/Policies/">CIROH open-data and code-sharing principles ↗</a></p>
+</section>
+<section id="06" class="slide">
+<p class="kicker">06 / Engineering contribution</p>
+<h2>Where I can contribute to CyberInfrastructure.</h2>
+<p class="answer">I can help design, package, test and operate research applications across Python and AWS, improving reproducibility, CI/CD, container deployment, observability and documentation. HydroFlow demonstrates a small complete development and delivery cycle; my existing AWS-based research applications provide the cloud operations context.</p>
+<p class="answer">I'd welcome guidance on the highest-priority contribution in NGIAB, the Research DataStream or adjacent open-source CIROH repositories.</p>
+<div class="actions"><a class="primary" href="https://github.com/HamzaKaddour/hydroflow-ci">Explore implementation ↗</a><a class="secondary" href="index.html">Visit HydroFlow website ↗</a></div>
+</section>
+</main><footer>HYDROFLOW · INDEPENDENT OPEN-SOURCE PROTOTYPE · <a href="https://github.com/HamzaKaddour/hydroflow-ci">SOURCE</a></footer>
+</div></body></html>

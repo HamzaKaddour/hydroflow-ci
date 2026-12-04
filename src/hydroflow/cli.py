@@ -14,6 +14,7 @@ from hydroflow.core import (
     to_geojson,
     write_json,
 )
+from hydroflow.qc import audit_file
 
 
 def make_parser() -> argparse.ArgumentParser:
@@ -25,6 +26,13 @@ def make_parser() -> argparse.ArgumentParser:
 
     validate = subparsers.add_parser("validate", help="Validate a station observation CSV")
     validate.add_argument("input", type=Path)
+
+    audit = subparsers.add_parser("audit", help="Emit a reproducible JSON CSV quality report")
+    audit.add_argument("input", type=Path)
+    audit.add_argument("--output", type=Path, required=True)
+    audit.add_argument(
+        "--max-gap-hours", type=float, default=24.0, help="Gap warning threshold (hours)"
+    )
 
     detect = subparsers.add_parser("detect", help="Export threshold events as GeoJSON")
     detect.add_argument("input", type=Path)
@@ -44,6 +52,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = make_parser()
     args = parser.parse_args(argv)
     try:
+        if args.command == "audit":
+            report = audit_file(args.input, max_gap_hours=args.max_gap_hours)
+            write_json(args.output, report)
+            print(
+                json.dumps(
+                    {
+                        "passed": report["passed"],
+                        "output": str(args.output),
+                        "issues": report["issues"],
+                        "warnings": report["warnings"],
+                    }
+                )
+            )
+            return 0 if report["passed"] else 2
+
         observations = read_observations(args.input)
         stations = len({obs.station_id for obs in observations})
 

@@ -35,6 +35,15 @@ jobs:
       - name: Test with coverage
         run: uv run --extra dev pytest --cov=hydroflow --cov-report=term-missing --cov-fail-under=80
 
+      - name: Reproducible observation quality gate
+        run: |
+          uv run hydroflow audit examples/stations.csv --output output/qc-report.json
+          python -c "import json; assert json.load(open('output/qc-report.json'))['passed']"
+          if uv run hydroflow audit examples/invalid_stations.csv --output output/invalid-qc.json; then
+            echo "Invalid fixture unexpectedly passed"; exit 1
+          fi
+          python -c "import json; assert not json.load(open('output/invalid-qc.json'))['passed']"
+
       - name: Build Python distributions
         run: uv build
 
@@ -51,6 +60,7 @@ jobs:
       - name: Smoke test Docker image
         run: |
           docker run --rm hydroflow-ci:ci validate /examples/stations.csv
+          docker run --rm hydroflow-ci:ci audit /examples/stations.csv --output /tmp/qc.json
           docker run --rm --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$PWD/output,target=/output" \
             hydroflow-ci:ci detect /examples/stations.csv \

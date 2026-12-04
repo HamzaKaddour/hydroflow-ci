@@ -54,6 +54,59 @@ Sample input contains **8 observations, 2 stations**. With `--threshold 2.5`, th
 
 The committed `uv.lock` fixes the resolved Python dependencies for supported platforms. Use `uv sync --locked --extra dev` locally and in CI; update the lockfile intentionally when changing dependencies.
 
+## Observation quality audit — a concrete research use case
+
+HydroFlow provides a **machine-readable data-quality gate** for station water-level
+observations. It checks CSV structure, timezone-aware timestamps, finite
+measurements, valid coordinates, duplicate timestamps and consistent station
+locations. It summarizes station/time coverage, reports large observation gaps,
+and records a SHA-256 fingerprint of the input file.
+
+```bash
+uv run hydroflow audit examples/stations.csv --output output/qc-report.json
+```
+
+The report includes `passed: true`, a checksum, time coverage, per-station
+summary, `issues`, `warnings`, and explicit scientific limitations. Audit failures
+return exit code **2** and **still write a failure report** suitable for CI artifacts.
+
+To demonstrate fail-fast quality control:
+
+```bash
+uv run hydroflow audit examples/invalid_stations.csv --output output/invalid-qc.json
+```
+
+The intentionally malformed fixture contains a duplicate station/timestamp.
+A nonzero exit code is expected; the report records the reason. GitHub Actions
+tests both pass and fail scenarios to prevent invalid input from silently passing.
+
+### Relationship to CIROH open-source projects (proposed, not integrated)
+
+- **NGIAB / NGIAB Data Preprocess:** Potential point for a separate *observation*
+  quality gate before comparing local gauge observations with simulation output.
+  NGIAB's existing input preparation, simulation, and configuration validation
+  must remain authoritative.
+- **NextGen Research DataStream / DataStreamCLI:** Machine-readable QC/provenance
+  artifacts could accompany data ingestion or postprocessing. **HydroFlow's
+  current water-level schema is not compatible with NextGen streamflow/discharge
+  outputs** without a validated adapter, unit handling, station-to-hydrofabric
+  mapping and comparison semantics.
+- **TEEHR:** Not a replacement. TEEHR already provides sophisticated evaluation
+  of hydrologic model performance. Observation QC would be complementary.
+
+CIROH's public principles emphasize reusable open formats, documentation,
+reproducibility and transparent quality control. This prototype illustrates
+engineering practices that support those priorities; it is **not CIROH-endorsed,
+deployed, or validated against an NGIAB run**.
+
+Presentation: [HydroFlow and CIROH — contribution case study](https://hamzakaddour.github.io/hydroflow-ci/ciroh-brief.html).
+
+References: [NGIAB](https://github.com/CIROH-UA/NGIAB-CloudInfra),
+[NGIAB Data Preprocess](https://github.com/CIROH-UA/NGIAB_data_preprocess),
+[NextGen Research DataStream](https://github.com/CIROH-UA/ngen-datastream),
+[CIROH R2OHC goals](https://hub.ciroh.org/docs/services/intro/),
+[CIROH Data and Code Sharing Policy](https://hub.ciroh.org/docs/policies/DataAndCodeSharingPolicy/Policies/).
+
 ## Run with Docker
 
 ```bash

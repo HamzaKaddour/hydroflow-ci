@@ -1,0 +1,3 @@
+station_id,timestamp,latitude,longitude,water_level_m
+DEMO-A,2026-03-01T00:00:00Z,40,-72,1.8
+DEMO-A,2026-03-01T00:00:00Z,40,-72,2.0
