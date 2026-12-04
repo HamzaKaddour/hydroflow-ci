@@ -72,8 +72,9 @@ def test_timezone_is_required(tmp_path):
 
 
 def test_gap_splits_event():
-    from hydroflow.core import Observation
     from datetime import datetime, timezone
+
+    from hydroflow.core import Observation
 
     base = datetime(2026, 3, 1, tzinfo=timezone.utc)
     observations = [

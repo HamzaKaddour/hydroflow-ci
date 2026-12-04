@@ -51,7 +51,8 @@ jobs:
       - name: Smoke test Docker image
         run: |
           docker run --rm hydroflow-ci:ci validate /examples/stations.csv
-          docker run --rm --mount "type=bind,source=$PWD/output,target=/output" \
+          docker run --rm --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$PWD/output,target=/output" \
             hydroflow-ci:ci detect /examples/stations.csv \
             --threshold 2.5 --output /output/container-events.geojson
           python -m json.tool output/container-events.geojson > /dev/null
