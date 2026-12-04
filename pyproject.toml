@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Reproducible hydrological CSV validation and threshold-event detection"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "Apache-2.0"
+license = "MIT"
 authors = [{ name = "HydroFlow contributors" }]
 keywords = ["hydrology", "research-software", "ci-cd", "geospatial"]
 classifiers = [

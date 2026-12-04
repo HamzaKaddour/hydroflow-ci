@@ -117,4 +117,4 @@ Create a feature branch, add tests for any behavior changes, and open a pull req
 
 ## License
 
-Apache-2.0.
+MIT.
